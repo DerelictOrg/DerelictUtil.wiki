@@ -84,6 +84,6 @@ if( DerelictFoo.isLoaded ) {
 }
 ```
 
-<b>void missingSymbolCallback( MissingSymbolCallbackDg callback )</b> - sets the callback to be called in the case that a symbol is missing from a shared library. The single parameter is a delegate. See the section on Selective Symbol Loading above for details.
+<b>void missingSymbolCallback( MissingSymbolCallbackDg callback )</b> - sets the callback to be called in the case that a symbol is missing from a shared library. The single parameter is a delegate. See the section on [Selective Symbol Loading](https://github.com/DerelictOrg/util/wiki/DerelictUtil-for-Users#selective-symbol-loading) above for details.
 
 <b>void missingSymbolCallback( MissingSymbolCallbackFunc callback )</b> - same as above, except that the parameter is a function pointer.
