@@ -42,7 +42,15 @@ void loadLibFoo() {
 
 Although it is possible to bind a shared library using Derelict's low-level shared library API, it is not useful to expose such a binding to end users. Instead, anyone using a binding built on DerelictUtil should always be interfacing with the loader API as defined in the module <tt>derelict.util.loader</tt>.
 
-The module declares a single class, <tt>SharedLibLoader</tt>, which exposes a handful of methods to load and unload shared libraries.
+The module declares a single class, <tt>SharedLibLoader</tt>, which exposes a handful of methods to load and unload shared libraries. Bindings typically subclass this class to create a custom loader for a specific library. Users can then call public methods of the <tt>SharedLibLoader</tt> class on instances of the subclass. Bindings in DerelictOrg all follow the convention that loader instances are exposed globally, shared across threads, and are instantiated in static module constructors. So using a loader for a hypothetical libFoo might look like this.
+
+```D
+import derelict.foo.foo;
+
+void loadFoo() {
+    DerelictFoo.load();
+}
+```
 
 <b>void load()</b> - this method is the version of load that is most commonly called. Each instance of <tt>SharedLibLoader</tt> should have one or more default, platform-specific shared library names that it searches for. For example, "libFoo.dll" on Windows and "libFoo.so, libFoo-1.2.so" on Linux. Calling the parameterless version of <tt>load</tt> will cause the loader to attempt to load the library using the default name(s). If the library fails to load, a <tt>DerelictException</tt>, either <tt>SharedLibLoadException</tt> or <tt>SymbolLoadException</tt>, will be thrown.
 
