@@ -4,6 +4,6 @@ DerelictUtil is doesn't exists solely as a dependency for Derelict libraries. An
 
 The two pages below are divided based on the two different ways to use DerelictUtil. The first describes the API that is most beneficial to users of a Derelict binding. The second explains how to use DerelictUtil to create custom bindings. Anyone using Derelict to implement a binding should be familiar with both sections.
 
-DerelictUtil for Users
+[DerelictUtil for Users](https://github.com/DerelictOrg/util/wiki/DerelictUtil-for-Users)
 
-DerelictUtil for Implementors
+[DerelictUtil for Implementors](https://github.com/DerelictOrg/util/wiki/DerelictUtil-for-Implementors)
